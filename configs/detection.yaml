@@ -1,0 +1,14 @@
+data:
+  data_yaml: "data/detection/data.yaml"
+  image_size: 640
+
+training:
+  batch_size: 16
+  epochs: 100
+  patience: 20
+  model_architecture: "yolov8n.pt"
+
+paths:
+  models_dir: "models/detection"
+  outputs_dir: "outputs/detection"
+  runs_dir: "runs/detect"

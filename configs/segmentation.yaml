@@ -1,0 +1,19 @@
+data:
+  data_dir: "data/segmentation"
+  image_size: 256
+  num_workers: 0
+
+training:
+  batch_size: 8
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  epochs: 2
+  patience: 10
+  seed: 42
+
+paths:
+  models_dir: "models/segmentation"
+  best_model_name: "best_model.pth"
+  last_model_name: "last_model.pth"
+  outputs_dir: "outputs/segmentation"
+  logs_dir: "runs/segmentation"
