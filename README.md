@@ -61,12 +61,31 @@ Clone this repository and install the dependencies listed in `requirements.txt`:
 pip install -r requirements.txt
 ```
 
-### 2. Dataset Setup
+### 2. Model Weights Setup
+Since the trained model weights are around 650 MB (too large for Git), they are excluded from the repository. You can organize them in one of two ways:
+
+#### A. Organize Local ZIP (Recommended if you already have the ZIP)
+If you have the `models.zip` file containing your trained weights on your machine, run:
+```bash
+python src/utils/download_models.py --local_zip path/to/models.zip
+```
+This will automatically extract and copy the models into their correct directories:
+- Classification: `models/classification/efficientnet_best.pth`
+- Detection: `models/detection/train/weights/best.pt`
+- Segmentation: `models/segmentation/best_model.pth`
+
+#### B. Download from Remote URL
+If the model weights are hosted on a public URL (e.g. Hugging Face or a GitHub Release asset), download and extract them automatically by running:
+```bash
+python src/utils/download_models.py --url <DIRECT_DOWNLOAD_URL>
+```
+
+### 3. Dataset Setup
 Ensure your data is placed in the `data/` directory according to the structure above. 
 - Use `python src/preprocessing/split_dataset.py` for setting up classification splits.
 - Use `python src/preprocessing/prepare_segmentation_data.py` for preparing the segmentation dataset.
 
-### 3. Streamlit Application Dashboard
+### 4. Streamlit Application Dashboard
 We provide a unified Streamlit dashboard for all three tasks: Classification, Detection, and Segmentation.
 ```bash
 streamlit run src/app/app.py

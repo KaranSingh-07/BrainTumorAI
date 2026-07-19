@@ -37,7 +37,11 @@ class SegmentationPredictor:
         self.model = AttentionUNet().to(self.device)
         
         if os.path.exists(model_path):
-            self.model.load_state_dict(torch.load(model_path, map_location=self.device))
+            checkpoint = torch.load(model_path, map_location=self.device, weights_only=False)
+            if isinstance(checkpoint, dict) and 'model_state_dict' in checkpoint:
+                self.model.load_state_dict(checkpoint['model_state_dict'])
+            else:
+                self.model.load_state_dict(checkpoint)
             self.logger.info(f"Loaded segmentation model from {model_path}")
         else:
             self.logger.warning(f"Model weights not found at {model_path}. Using initialized weights.")

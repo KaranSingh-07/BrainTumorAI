@@ -100,7 +100,7 @@ def generate_gradcam(image_path: str, model_path: Optional[str] = None, save_dir
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     
     # Load checkpoint and model
-    checkpoint = torch.load(model_path, map_location=device)
+    checkpoint = torch.load(model_path, map_location=device, weights_only=False)
     classes = checkpoint.get('classes', ['no_tumor', 'yes_tumor'])
     num_classes = len(classes)
     

@@ -37,7 +37,7 @@ def predict(image_path: str) -> Optional[Tuple[str, float]]:
         logger.error(f"Model checkpoint not found at {best_model_path}")
         return None
         
-    checkpoint = torch.load(best_model_path, map_location=device)
+    checkpoint = torch.load(best_model_path, map_location=device, weights_only=False)
     classes = checkpoint.get('classes')
     if not classes:
         logger.error("Classes not found in checkpoint.")
